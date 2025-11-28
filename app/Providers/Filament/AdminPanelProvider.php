@@ -29,9 +29,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Surawangi')
-            ->brandLogo(asset('assets/img/surawangi.png'))
-            ->favicon(asset('assets/img/logo.png'))
+            ->brandName('Swet Hero')
+            ->brandLogo(asset('assets/img/duo.png'))
+            ->favicon(asset('assets/img/duo.png'))
             ->brandLogoHeight('2.2rem')
             ->homeUrl(url('/'))
             ->colors([

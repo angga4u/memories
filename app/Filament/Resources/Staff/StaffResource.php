@@ -21,11 +21,11 @@ class StaffResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::User;
 
-    protected static ?string $navigationLabel = 'Tim Redaksi';
+    protected static ?string $navigationLabel = 'Mine';
 
     protected static string|UnitEnum|null $navigationGroup = "Website";
 
-    protected static ?string $modelLabel = 'Tim Redaksi';
+    protected static ?string $modelLabel = 'Mine';
 
     protected static ?string $recordTitleAttribute = 'name';
 

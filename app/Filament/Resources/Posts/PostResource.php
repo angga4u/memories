@@ -23,11 +23,11 @@ class PostResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Newspaper;
 
-    protected static ?string $navigationLabel = 'Berita';
+    protected static ?string $navigationLabel = 'Cerita';
 
-    protected static string|UnitEnum|null $navigationGroup = "Berita";
+    protected static string|UnitEnum|null $navigationGroup = "Cerita";
 
-    protected static ?string $modelLabel = 'Berita';
+    protected static ?string $modelLabel = 'Cerita';
 
     protected static ?string $recordTitleAttribute = 'title';
 

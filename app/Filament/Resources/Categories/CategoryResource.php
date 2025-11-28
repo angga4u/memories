@@ -23,7 +23,7 @@ class CategoryResource extends Resource
 
     protected static ?string $navigationLabel = 'Kategori';
 
-    protected static string|UnitEnum|null $navigationGroup = "Berita";
+    protected static string|UnitEnum|null $navigationGroup = "Cerita";
 
     protected static ?string $modelLabel = 'Kategori';
 

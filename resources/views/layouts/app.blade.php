@@ -11,10 +11,10 @@
         <meta name="description" content="@yield('description')">
     @endif
 
-    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/logo.png') }}">
-<link rel="apple-touch-icon" href="{{ asset('assets/img/logo.png') }}">
-<link rel="icon" type="image/png" href="{{ asset('assets/img/logo.png') }}" sizes="16x16">
-<link rel="icon" type="image/png" href="{{ asset('assets/img/logo.png') }}" sizes="32x32">
+    <link rel="icon" type="image/x-icon" href="{{ asset('assets/img/duo.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('assets/img/duo.png') }}">
+<link rel="icon" type="image/png" href="{{ asset('assets/img/duo.png') }}" sizes="16x16">
+<link rel="icon" type="image/png" href="{{ asset('assets/img/duo.png') }}" sizes="32x32">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 

@@ -1,28 +1,31 @@
-<footer class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white overflow-hidden">
-    {{-- Decorative elements --}}
-    <div class="absolute inset-0 opacity-10 pointer-events-none">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
-    </div>
+<footer class="relative bg-gradient-to-br from-purple-50 to-pink-50 border-t-2 border-purple-200">
+    {{-- Decorative top accent --}}
+    <div class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-purple-400 to-transparent"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
-            {{-- Brand Section --}}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+
+            {{-- Brand Section - Compact --}}
             <div class="lg:col-span-5">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl flex items-center justify-center">
-                        <span class="text-2xl font-bold">A</span>
+                <div class="flex items-center gap-2.5 mb-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-md">
+                        <span class="text-lg font-bold text-white">SH</span>
                     </div>
-                    <h3 class="text-2xl font-bold">SURAWANGI</h3>
+                    <div>
+                        <h3 class="text-base font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">SWET HERO</h3>
+                        <p class="text-[10px] text-purple-600 font-medium">우리의 추억 • Our Memories</p>
+                    </div>
                 </div>
-                <p class="text-gray-300 text-sm leading-relaxed mb-6">
-                    Portal berita terpercaya yang menyajikan informasi akurat, objektif, dan terkini seputar DPRD Kabupaten Banyuwangi. Dikelola oleh Siswa SMKN 1 Banyuwangi Jurusan PPLG dengan semangat profesionalisme dan teknologi.
+                <p class="text-xs text-gray-700 leading-relaxed mb-4">
+                    추억이 머무는 공간, SWET HERO 💜<br>
+                    Tempat di mana setiap kenangan disimpan dengan hati.
+                    여기엔 우리의 드라마가 있어 ✨
                 </p>
 
                 @if (!empty($socialMedias) && !$socialMedias->isEmpty())
-                    <div class="space-y-3">
-                        <p class="text-sm font-semibold text-gray-400 uppercase tracking-wide">Ikuti Kami</p>
-                        <div class="flex flex-wrap gap-3">
+                    <div class="space-y-2">
+                        <p class="text-[10px] font-bold text-purple-600 uppercase tracking-wide">팔로우 • Follow Us</p>
+                        <div class="flex flex-wrap gap-1.5">
                             @foreach ($socialMedias as $social)
                                 <x-social-media-icon :social="$social" />
                             @endforeach
@@ -31,148 +34,142 @@
                 @endif
             </div>
 
-            {{-- Categories Section dengan dropdown --}}
+            {{-- Categories Section - Compact --}}
             <div class="lg:col-span-3">
-                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
-                    <div class="w-1 h-6 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
-                    Kategori Berita
+                <h3 class="text-xs font-bold text-gray-900 mb-3 flex items-center gap-2">
+                    <span class="w-1 h-3 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></span>
+                    카테고리 • Categories
                 </h3>
 
-                <div class="space-y-3" x-data="{ openAKD: false, openParipurna: false }">
+                <div class="space-y-1.5" x-data="{ openAKD: false, openParipurna: false }">
 
-                    {{-- AKD Dropdown --}}
-                    <div class="border border-white/10 rounded-lg overflow-hidden bg-white/5 backdrop-blur-md">
+                    {{-- Cerita Dropdown --}}
+                    <div class="border border-purple-200 rounded-lg overflow-hidden bg-white/60 hover:border-purple-300 transition-colors">
                         <button @click="openAKD = !openAKD"
-                            class="w-full flex justify-between items-center px-4 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-all">
-                            <span>AKD</span>
-                            <svg :class="{'rotate-180': openAKD}" class="w-4 h-4 transform transition-transform duration-300"
+                            class="w-full flex justify-between items-center px-3 py-2 text-xs font-semibold text-purple-700 hover:text-pink-600 transition-colors">
+                            <span>🗣️ Cerita</span>
+                            <svg :class="{'rotate-180': openAKD}" class="w-3 h-3 transform transition-transform duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
-                        <div x-show="openAKD" x-transition class="px-4 pb-3 space-y-2 text-gray-300">
-                            <a href="{{ route('news.index', 'komisi-1') }}" class="block text-sm hover:text-white transition">Komisi 1</a>
-                            <a href="{{ route('news.index', 'komisi-2') }}" class="block text-sm hover:text-white transition">Komisi 2</a>
-                            <a href="{{ route('news.index', 'komisi-3') }}" class="block text-sm hover:text-white transition">Komisi 3</a>
-                            <a href="{{ route('news.index', 'komisi-4') }}" class="block text-sm hover:text-white transition">Komisi 4</a>
-                            <a href="{{ route('news.index', 'rapat-khusus') }}" class="block text-sm hover:text-white transition">Rapat Khusus</a>
+                        <div x-show="openAKD" x-transition class="px-3 pb-2 space-y-1 bg-white">
+                            <a href="{{ route('news.index', 'romance') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">💕 Romance</a>
+                            <a href="{{ route('news.index', 'horror') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">👻 Horror</a>
+                            <a href="{{ route('news.index', 'action') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">💥 Action</a>
+                            <a href="{{ route('news.index', 'comedy') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">😄 Comedy</a>
+                            <a href="{{ route('news.index', 'psikopat') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">🔪 Psikopat</a>
                         </div>
                     </div>
 
-                    {{-- Paripurna Dropdown --}}
-                    <div class="border border-white/10 rounded-lg overflow-hidden bg-white/5 backdrop-blur-md">
+                    {{-- Heroes Dropdown --}}
+                    <div class="border border-purple-200 rounded-lg overflow-hidden bg-white/60 hover:border-purple-300 transition-colors">
                         <button @click="openParipurna = !openParipurna"
-                            class="w-full flex justify-between items-center px-4 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-all">
-                            <span>Paripurna</span>
-                            <svg :class="{'rotate-180': openParipurna}" class="w-4 h-4 transform transition-transform duration-300"
+                            class="w-full flex justify-between items-center px-3 py-2 text-xs font-semibold text-purple-700 hover:text-pink-600 transition-colors">
+                            <span>🦸 Heroes</span>
+                            <svg :class="{'rotate-180': openParipurna}" class="w-3 h-3 transform transition-transform duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M19 9l-7 7-7-7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
-                        <div x-show="openParipurna" x-transition class="px-4 pb-3 space-y-2 text-gray-300">
-                            <a href="{{ route('news.index', 'paripurna-eksternal') }}" class="block text-sm hover:text-white transition">Eksternal</a>
-                            <a href="{{ route('news.index', 'paripurna-internal') }}" class="block text-sm hover:text-white transition">Internal</a>
+                        <div x-show="openParipurna" x-transition class="px-3 pb-2 space-y-1 bg-white">
+                            <a href="{{ route('news.index', '앙가') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">🦸🏻‍♂️ 앙가</a>
+                            <a href="{{ route('news.index', '자스민') }}" class="block text-xs text-gray-600 hover:text-purple-600 transition-colors py-0.5">🦸🏻‍♀️ 자스민</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {{-- Information Section --}}
+            {{-- Navigation Section - Compact --}}
             <div class="lg:col-span-4">
-                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
-                    <div class="w-1 h-6 bg-gradient-to-b from-blue-600 to-blue-400 rounded-full"></div>
-                    Navigasi
+                <h3 class="text-xs font-bold text-gray-900 mb-3 flex items-center gap-2">
+                    <span class="w-1 h-3 bg-gradient-to-b from-purple-500 to-pink-500 rounded-full"></span>
+                    메뉴 • Menu
                 </h3>
-                <ul class="space-y-3">
+                <ul class="grid grid-cols-2 gap-1.5">
                     <li>
                         <a href="{{ route('home') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Beranda</span>
+                            <span>Home</span>
                         </a>
                     </li>
                     <li>
                         <a href="{{ route('profile.index') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Profil</span>
+                            <span>About Us</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('news.index', 'agenda') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                        <a href="{{ route('news.index', 'movie-kdrama') }}"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Agenda</span>
+                            <span>Kdrama</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('news.index', 'kunjungan-tamu') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                        <a href="{{ route('photobox') }}"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Kunjungan Tamu</span>
+                            <span>Photobox</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('news.index', 'fraksi') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                        <a href="{{ route('news.index', 'memories') }}"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Fraksi</span>
+                            <span>Memories</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('filament.admin.pages.dashboard') }}"
-                            class="group flex items-center text-gray-300 hover:text-white transition-all duration-300">
-                            <svg class="w-4 h-4 mr-2 opacity-0 group-hover:opacity-100 transform -translate-x-2 group-hover:translate-x-0 transition-all duration-300"
+                        <a href="{{ route('confes.index') }}"
+                            class="group flex items-center text-xs text-gray-600 hover:text-purple-600 transition-colors py-1">
+                            <svg class="w-3 h-3 mr-1.5 opacity-0 group-hover:opacity-100 transform -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5l7 7-7 7" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
-                            <span class="text-sm">Akun</span>
+                            <span>Message</span>
                         </a>
                     </li>
                 </ul>
             </div>
         </div>
 
-        {{-- Bottom Section --}}
-        <div class="mt-12 pt-8 border-t border-white/10">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-sm text-gray-400">
-                    © {{ date('Y') }} <span class="font-semibold text-white">{{ env('APP_NAME') }}</span>. Hak cipta dilindungi undang-undang.
+        {{-- Bottom Section - Compact --}}
+        <div class="mt-6 pt-4 border-t border-purple-200">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
+                <p class="text-[10px] text-gray-600">
+                    © {{ date('Y') }} <span class="font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">{{ env('APP_NAME') }}</span>. Made with 💜
                 </p>
-                <div class="flex items-center gap-6 text-xs text-gray-400">
-                    <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
-                    <span>•</span>
-                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
-                    <span>•</span>
-                    <a href="#" class="hover:text-white transition-colors">Kontak</a>
+                <div class="flex items-center gap-3 text-[10px] text-gray-600">
+                    <a href="#" class="hover:text-purple-600 transition-colors font-medium">Privacy</a>
+                    <span class="text-purple-300">•</span>
+                    <a href="#" class="hover:text-purple-600 transition-colors font-medium">Terms</a>
+                    <span class="text-purple-300">•</span>
+                    <a href="#" class="hover:text-purple-600 transition-colors font-medium">Contact</a>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Wave decoration --}}
-    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-800 via-blue-600 to-blue-800"></div>
+    {{-- Decorative bottom elements --}}
+    <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-pink-400 to-transparent"></div>
+    <div class="absolute bottom-0 left-10 w-20 h-20 bg-purple-300/10 rounded-full blur-2xl"></div>
+    <div class="absolute bottom-0 right-10 w-20 h-20 bg-pink-300/10 rounded-full blur-2xl"></div>
 </footer>
